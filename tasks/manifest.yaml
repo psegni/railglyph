@@ -1,0 +1,98 @@
+version: 1
+tasks:
+  - id: rg-01-compact-pending-uaf
+    title: "Fix stale mark dereference after compact stage free"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-02-compact-cross-epoch-reuse
+    title: "Prevent survivor walk from crossing freed epoch ownership"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-03-compact-finalize-stale-slot
+    title: "Stop finalize from consuming stale staged pointer slots"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-04-index-evict-query-uaf
+    title: "Harden index query against freed cache slot reuse"
+    difficulty: hard
+    target_files: [src/rg_index.c]
+  - id: rg-05-merge-free-double-path
+    title: "Ensure merge patch cannot double-free evicted index entries"
+    difficulty: hard
+    target_files: [src/rg_index.c]
+  - id: rg-06-replay-state-poison
+    title: "Fix replay lane transitions that poison compact state machine"
+    difficulty: hard
+    target_files: [src/rg_export.c, src/rg_compact.c]
+  - id: rg-07-compact-promote-order
+    title: "Require safe promote ordering before survivor traversal"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-08-compact-finalize-reentry
+    title: "Guard compact finalize reentry with active stage boundaries"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-09-index-lifecycle-alias
+    title: "Eliminate aliasing between index load and merge lifecycle"
+    difficulty: hard
+    target_files: [src/rg_index.c]
+  - id: rg-10-replay-mixed-valid-invalid
+    title: "Stabilize mixed valid/invalid replay batches across lanes"
+    difficulty: hard
+    target_files: [src/rg_export.c]
+  - id: rg-11-compact-shared-slot-reuse
+    title: "Block shared mark slot reuse after stage recycle"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-12-compact-uaf-regression
+    title: "Add compact lifetime invariants to prevent UAF regressions"
+    difficulty: hard
+    target_files: [src/rg_compact.c]
+  - id: rg-13-manifest-length-bounds
+    title: "Clamp manifest label copy length to source availability"
+    difficulty: medium
+    target_files: [src/rg_parse.c]
+  - id: rg-14-delta-span-bounds
+    title: "Bound delta span copy by fixed scratch capacity"
+    difficulty: medium
+    target_files: [src/rg_parse.c]
+  - id: rg-15-symbol-map-copy-bounds
+    title: "Fix symbol map copy length when count-derived need overflows"
+    difficulty: medium
+    target_files: [src/rg_parse.c]
+  - id: rg-16-filter-program-bounds
+    title: "Validate filter program length before compile copy"
+    difficulty: medium
+    target_files: [src/rg_filter.c]
+  - id: rg-17-export-overlap-copy
+    title: "Prevent overlapping/out-of-range export copy operation"
+    difficulty: medium
+    target_files: [src/rg_export.c]
+  - id: rg-18-archive-copy-bounds
+    title: "Cap archive table copy by destination size"
+    difficulty: medium
+    target_files: [src/rg_export.c]
+  - id: rg-19-frame-structure-validation
+    title: "Tighten frame field validation for route snapshot parser"
+    difficulty: medium
+    target_files: [src/rg_parse.c]
+  - id: rg-20-query-unloaded-slot
+    title: "Handle unloaded index slot query without stale reads"
+    difficulty: medium
+    target_files: [src/rg_index.c]
+  - id: rg-21-stats-rollup-overflow
+    title: "Use overflow-safe accumulation in rollup path"
+    difficulty: medium
+    target_files: [src/rg_export.c]
+  - id: rg-22-channel-decode-guard
+    title: "Apply defensive checks in channel decode forwarding path"
+    difficulty: medium
+    target_files: [src/rg_export.c]
+  - id: rg-23-legacy-decode-guard
+    title: "Bound legacy decode field handling for short records"
+    difficulty: medium
+    target_files: [src/rg_export.c]
+  - id: rg-24-hardening-shared-checks
+    title: "Consolidate parser guard helpers and hardening checks"
+    difficulty: medium
+    target_files: [src/rg_parse.c, src/rg_filter.c, src/rg_export.c]

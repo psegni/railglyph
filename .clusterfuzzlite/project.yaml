@@ -1,0 +1,19 @@
+language: c++
+main_repo: .
+sanitizers:
+  - address
+fuzz_targets:
+  - compact_fuzzer
+  - parse_fuzzer
+  - manifest_fuzzer
+  - delta_fuzzer
+  - symbol_fuzzer
+  - index_fuzzer
+  - query_fuzzer
+  - filter_fuzzer
+  - export_fuzzer
+  - replay_fuzzer
+  - channel_fuzzer
+  - legacy_fuzzer
+  - archive_fuzzer
+  - stats_fuzzer

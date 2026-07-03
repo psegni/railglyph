@@ -1,0 +1,4 @@
+*.o
+*.a
+fuzz/*_fuzzer
+out/
